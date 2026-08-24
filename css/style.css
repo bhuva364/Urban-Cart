@@ -253,3 +253,26 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.
 .footer__social { display: flex; gap: 1rem; }
 .footer__social a { color: var(--color-white); font-size: 1rem; }
 .footer p { font-size: 0.8rem; }
+
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-modal__inner { grid-template-columns: 1fr; }
+  .contact-strip { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .navbar__links {
+    position: fixed; top: 64px; left: 0; right: 0;
+    background: var(--color-white);
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.2rem;
+    display: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .navbar__links.is-open { display: flex; }
+  .navbar__toggle { display: flex; }
+  .product-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer__inner { flex-direction: column; text-align: center; }
+}
