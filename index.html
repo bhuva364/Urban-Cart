@@ -73,6 +73,50 @@
     </div>
   </aside>
 
+  <section class="checkout" id="checkout">
+    <h2 class="section-title">Checkout</h2>
+    <form class="checkout-form" id="checkoutForm" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" required />
+          <span class="form-error" data-error-for="fullName"></span>
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+          <span class="form-error" data-error-for="email"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="address">Address</label>
+          <input type="text" id="address" name="address" required />
+          <span class="form-error" data-error-for="address"></span>
+        </div>
+        <div class="form-field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" required />
+          <span class="form-error" data-error-for="city"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="cardNumber">Card number</label>
+          <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required />
+          <span class="form-error" data-error-for="cardNumber"></span>
+        </div>
+        <div class="form-field">
+          <label for="expiry">Expiry</label>
+          <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required />
+          <span class="form-error" data-error-for="expiry"></span>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Place Order</button>
+      <p class="form-success" id="formSuccess" hidden>Order placed! A confirmation email is on its way.</p>
+    </form>
+  </section>
+
   <div class="modal-overlay" id="modalOverlay"></div>
   <div class="product-modal" id="productModal">
     <button class="icon-btn modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
