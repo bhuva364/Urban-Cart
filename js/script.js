@@ -40,3 +40,99 @@ filters.addEventListener("click", (e) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+const cartPanel = document.getElementById("cartPanel");
+const cartOverlay = document.getElementById("cartOverlay");
+const cartToggle = document.getElementById("cartToggle");
+const cartClose = document.getElementById("cartClose");
+const cartItemsEl = document.getElementById("cartItems");
+const cartCountEl = document.getElementById("cartCount");
+const cartTotalEl = document.getElementById("cartTotal");
+
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ id, qty: 1 });
+  saveCart();
+  renderCart();
+}
+
+function updateQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const count = cart.reduce((sum, i) => sum + i.qty, 0);
+  cartCountEl.textContent = count;
+
+  if (cart.length === 0) {
+    cartItemsEl.innerHTML = `<p class="cart-empty">Your cart is empty.</p>`;
+    cartTotalEl.textContent = "$0.00";
+    return;
+  }
+
+  let total = 0;
+  cartItemsEl.innerHTML = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    total += product.price * item.qty;
+    return `
+      <div class="cart-item">
+        <img src="${product.img}" alt="${product.name}" />
+        <div class="cart-item__info">
+          <h4>${product.name}</h4>
+          <span>$${product.price}</span>
+          <div class="cart-item__qty">
+            <button data-action="dec" data-id="${item.id}">-</button>
+            <span>${item.qty}</span>
+            <button data-action="inc" data-id="${item.id}">+</button>
+          </div>
+        </div>
+        <button class="cart-item__remove" data-action="remove" data-id="${item.id}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    `;
+  }).join("");
+
+  cartTotalEl.textContent = `$${total.toFixed(2)}`;
+}
+
+productGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".add-to-cart");
+  if (!btn) return;
+  addToCart(Number(btn.dataset.id));
+});
+
+cartItemsEl.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  const action = btn.dataset.action;
+  if (action === "inc") updateQty(id, 1);
+  if (action === "dec") updateQty(id, -1);
+  if (action === "remove") removeFromCart(id);
+});
+
+function openCart() { cartPanel.classList.add("is-open"); cartOverlay.classList.add("is-open"); }
+function closeCart() { cartPanel.classList.remove("is-open"); cartOverlay.classList.remove("is-open"); }
+
+cartToggle.addEventListener("click", openCart);
+cartClose.addEventListener("click", closeCart);
+cartOverlay.addEventListener("click", closeCart);
+
+renderCart();
