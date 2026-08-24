@@ -26,7 +26,7 @@ npx serve .
 ## Deploy to GitHub
 
 ```
-git remote add origin https://github.com/<your-username>/<your-repo>.git
+git remote add origin https://github.com/bhuva364/Urban-Cart.git
 git branch -M main
 git push -u origin main
 ```
