@@ -136,3 +136,111 @@ cartClose.addEventListener("click", closeCart);
 cartOverlay.addEventListener("click", closeCart);
 
 renderCart();
+
+const modalOverlay = document.getElementById("modalOverlay");
+const productModal = document.getElementById("productModal");
+const modalClose = document.getElementById("modalClose");
+const modalContent = document.getElementById("modalContent");
+
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  modalContent.innerHTML = `
+    <img src="${p.img}" alt="${p.name}" />
+    <div class="product-modal__info">
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="price">$${p.price}</div>
+      <button class="btn btn--primary" data-id="${p.id}" id="modalAddBtn">Add to Cart</button>
+    </div>
+  `;
+  modalOverlay.classList.add("is-open");
+  productModal.classList.add("is-open");
+}
+
+function closeModal() {
+  modalOverlay.classList.remove("is-open");
+  productModal.classList.remove("is-open");
+}
+
+productGrid.addEventListener("click", (e) => {
+  const card = e.target.closest(".product-card");
+  if (!card || e.target.closest(".add-to-cart")) return;
+  openModal(Number(card.dataset.id));
+});
+
+modalContent.addEventListener("click", (e) => {
+  const btn = e.target.closest("#modalAddBtn");
+  if (!btn) return;
+  addToCart(Number(btn.dataset.id));
+  closeModal();
+  openCart();
+});
+
+modalClose.addEventListener("click", closeModal);
+modalOverlay.addEventListener("click", closeModal);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+const navToggle = document.getElementById("navToggle");
+const navLinks = document.getElementById("navLinks");
+navToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("is-open");
+});
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("is-open"));
+});
+
+const checkoutForm = document.getElementById("checkoutForm");
+const formSuccess = document.getElementById("formSuccess");
+
+function setFieldError(field, message) {
+  const errorEl = checkoutForm.querySelector(`[data-error-for="${field.name}"]`);
+  const wrapper = field.closest(".form-field");
+  if (message) {
+    wrapper.classList.add("has-error");
+    errorEl.textContent = message;
+  } else {
+    wrapper.classList.remove("has-error");
+    errorEl.textContent = "";
+  }
+}
+
+function validateCheckout() {
+  let valid = true;
+  const fields = ["fullName", "email", "address", "city", "cardNumber", "expiry"];
+  fields.forEach(name => {
+    const field = checkoutForm[name];
+    if (!field.value.trim()) {
+      setFieldError(field, "This field is required.");
+      valid = false;
+    } else {
+      setFieldError(field, "");
+    }
+  });
+
+  const emailField = checkoutForm.email;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (emailField.value.trim() && !emailPattern.test(emailField.value.trim())) {
+    setFieldError(emailField, "Enter a valid email.");
+    valid = false;
+  }
+
+  const cardField = checkoutForm.cardNumber;
+  const digitsOnly = cardField.value.replace(/\s/g, "");
+  if (cardField.value.trim() && (digitsOnly.length !== 16 || !/^\d+$/.test(digitsOnly))) {
+    setFieldError(cardField, "Enter a 16-digit card number.");
+    valid = false;
+  }
+
+  return valid;
+}
+
+checkoutForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!validateCheckout()) return;
+  formSuccess.hidden = false;
+  checkoutForm.reset();
+  cart = [];
+  saveCart();
+  renderCart();
+  setTimeout(() => { formSuccess.hidden = true; }, 6000);
+});
