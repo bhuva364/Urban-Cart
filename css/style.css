@@ -92,3 +92,17 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.
 }
 .navbar__toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
 .navbar__toggle span { width: 22px; height: 2px; background: var(--color-ink); }
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 1.5rem;
+  background:
+    linear-gradient(120deg, rgba(23,24,26,0.55), rgba(23,24,26,0.15)),
+    url("https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1600&q=80") center/cover no-repeat;
+}
+.hero__content { max-width: 620px; color: var(--color-white); margin: 0 auto; text-align: center; }
+.hero__eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.75rem; color: var(--color-accent); margin-bottom: 0.8rem; display: block; }
+.hero__title { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+.hero__subtitle { font-size: 1rem; color: rgba(255,255,255,0.85); margin-bottom: 1.8rem; }
